@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Course Platform</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+header{
+    background:#0f172a;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#38bdf8;
+    font-size:32px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+.hero{
+    min-height:100vh;
+    background:linear-gradient(rgba(15,23,42,.7),rgba(15,23,42,.7)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:75px;
+}
+
+.hero p{
+    font-size:22px;
+    margin:20px 0;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+section{
+    padding:60px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.stat:hover{
+    transform:translateY(-10px);
+}
+
+.stat h1{
+    color:#38bdf8;
+    font-size:50px;
+}
+
+.courses{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.course{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.course:hover{
+    transform:scale(1.03);
+}
+
+.course img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.course-content{
+    padding:20px;
+}
+
+.course-content h3{
+    margin-bottom:10px;
+}
+
+.course-content button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+}
+
+.instructors{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.teacher{
+    background:white;
+    text-align:center;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.teacher:hover{
+    transform:translateY(-10px);
+}
+
+.teacher img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.pricing{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.plan{
+    width:320px;
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.plan:hover{
+    background:#38bdf8;
+    color:white;
+    transform:scale(1.05);
+}
+
+.plan h1{
+    margin:20px 0;
+    font-size:50px;
+}
+
+.plan ul{
+    list-style:none;
+}
+
+.plan li{
+    padding:10px;
+}
+
+.contact{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.contact form{
+    display:grid;
+    gap:20px;
+}
+
+.contact input,
+.contact textarea,
+.contact select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.contact button{
+    padding:15px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+}
+
+.contact button:hover{
+    background:#0f172a;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#38bdf8;
+    margin:0 10px;
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">EduMaster</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Courses</a>
+        <a href="#">Teachers</a>
+        <a href="#">Pricing</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Learn Without Limits</h1>
+        <p>Upgrade Your Skills With Premium Online Courses</p>
+        <button>Explore Courses</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Platform Statistics</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <h1>500+</h1>
+            <p>Courses</p>
+        </div>
+
+        <div class="stat">
+            <h1>50K+</h1>
+            <p>Students</p>
+        </div>
+
+        <div class="stat">
+            <h1>200+</h1>
+            <p>Teachers</p>
+        </div>
+
+        <div class="stat">
+            <h1>98%</h1>
+            <p>Success Rate</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Popular Courses</h2>
+
+    <div class="courses">
+
+        <div class="course">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000">
+            <div class="course-content">
+                <h3>Full Stack Web Development</h3>
+                <p>HTML, CSS, JavaScript, React & Node.js</p>
+                <button>Enroll Now</button>
+            </div>
+        </div>
+
+        <div class="course">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1000">
+            <div class="course-content">
+                <h3>Java Programming</h3>
+                <p>Core Java + Advanced Java Projects</p>
+                <button>Enroll Now</button>
+            </div>
+        </div>
+
+        <div class="course">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000">
+            <div class="course-content">
+                <h3>Python Development</h3>
+                <p>Python With Real World Applications</p>
+                <button>Enroll Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Expert Instructors</h2>
+
+    <div class="instructors">
+
+        <div class="teacher">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1000">
+            <h3>John Smith</h3>
+            <p>Full Stack Developer</p>
+        </div>
+
+        <div class="teacher">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1000">
+            <h3>Emma Watson</h3>
+            <p>UI/UX Designer</p>
+        </div>
+
+        <div class="teacher">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1000">
+            <h3>David Miller</h3>
+            <p>Java Expert</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Membership Plans</h2>
+
+    <div class="pricing">
+
+        <div class="plan">
+            <h2>Basic</h2>
+            <h1>₹499</h1>
+            <ul>
+                <li>10 Courses Access</li>
+                <li>Certificates</li>
+                <li>Email Support</li>
+            </ul>
+        </div>
+
+        <div class="plan">
+            <h2>Premium</h2>
+            <h1>₹999</h1>
+            <ul>
+                <li>Unlimited Courses</li>
+                <li>Certificates</li>
+                <li>Live Sessions</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Contact Us</h2>
+
+    <div class="contact">
+
+        <form>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+
+            <select>
+                <option>Select Course</option>
+                <option>Web Development</option>
+                <option>Java</option>
+                <option>Python</option>
+            </select>
+
+            <textarea rows="5" placeholder="Message"></textarea>
+
+            <button>Send Message</button>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+
+    <h3>EduMaster Learning Platform</h3>
+
+    <br>
+
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">YouTube</a>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f8fafc;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:white;
+    box-shadow:0 2px 15px rgba(0,0,0,.1);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#2563eb;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:75px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    border-radius:50px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+section{
+    padding:50px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.search-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.search-box input,
+.search-box select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.search-box button{
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+.search-box button:hover{
+    background:#1d4ed8;
+}
+
+.properties{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.property{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.property:hover{
+    transform:translateY(-12px);
+}
+
+.property img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.property:hover img{
+    transform:scale(1.08);
+}
+
+.property-content{
+    padding:20px;
+}
+
+.price{
+    color:#2563eb;
+    font-size:28px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.property-content button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.property-content button:hover{
+    background:black;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:#2563eb;
+    color:white;
+    text-align:center;
+    padding:40px;
+    border-radius:15px;
+    transition:.4s;
+}
+
+.stat:hover{
+    transform:scale(1.05);
+}
+
+.stat h1{
+    font-size:50px;
+}
+
+.agents{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.agent{
+    background:white;
+    text-align:center;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.agent:hover{
+    transform:translateY(-10px);
+}
+
+.agent img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.agent-content{
+    padding:20px;
+}
+
+.contact{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.contact form{
+    display:grid;
+    gap:20px;
+}
+
+.contact input,
+.contact textarea{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.contact button{
+    padding:15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.contact button:hover{
+    letter-spacing:2px;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#60a5fa;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">EstatePro</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Properties</a>
+        <a href="#">Agents</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Find Your Dream Home</h1>
+        <p>Luxury Apartments, Villas & Commercial Properties</p>
+        <button>Explore Properties</button>
+    </div>
+</section>
+
+<section>
+
+    <h2 class="title">Property Search</h2>
+
+    <div class="search-box">
+
+        <input type="text" placeholder="Location">
+
+        <select>
+            <option>Property Type</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Office</option>
+        </select>
+
+        <select>
+            <option>Budget</option>
+            <option>₹50L - ₹1Cr</option>
+            <option>₹1Cr - ₹2Cr</option>
+            <option>₹2Cr+</option>
+        </select>
+
+        <button>Search</button>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Featured Properties</h2>
+
+    <div class="properties">
+
+        <div class="property">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1000">
+            <div class="property-content">
+                <h3>Luxury Villa</h3>
+                <div class="price">₹2.5 Cr</div>
+                <p>4 Bedrooms • Swimming Pool • Garden</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+        <div class="property">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=1000">
+            <div class="property-content">
+                <h3>Modern Apartment</h3>
+                <div class="price">₹85 Lakh</div>
+                <p>3 Bedrooms • Gym • Parking</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+        <div class="property">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1000">
+            <div class="property-content">
+                <h3>Premium Bungalow</h3>
+                <div class="price">₹3.2 Cr</div>
+                <p>5 Bedrooms • Home Theatre</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Our Achievements</h2>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h1>1500+</h1>
+            <p>Properties Sold</p>
+        </div>
+
+        <div class="stat">
+            <h1>5000+</h1>
+            <p>Happy Clients</p>
+        </div>
+
+        <div class="stat">
+            <h1>120+</h1>
+            <p>Expert Agents</p>
+        </div>
+
+        <div class="stat">
+            <h1>15+</h1>
+            <p>Years Experience</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Top Agents</h2>
+
+    <div class="agents">
+
+        <div class="agent">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1000">
+            <div class="agent-content">
+                <h3>John Smith</h3>
+                <p>Senior Property Consultant</p>
+            </div>
+        </div>
+
+        <div class="agent">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1000">
+            <div class="agent-content">
+                <h3>Emma Johnson</h3>
+                <p>Luxury Home Specialist</p>
+            </div>
+        </div>
+
+        <div class="agent">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1000">
+            <div class="agent-content">
+                <h3>David Wilson</h3>
+                <p>Commercial Property Expert</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Contact Us</h2>
+
+    <div class="contact">
+
+        <form>
+
+            <input type="text" placeholder="Full Name">
+
+            <input type="email" placeholder="Email Address">
+
+            <textarea rows="5" placeholder="Message"></textarea>
+
+            <button>Send Inquiry</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>EstatePro Real Estate</h3>
+
+    <br>
+
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">YouTube</a>
+
+</footer>
+
+</body>
+</html>

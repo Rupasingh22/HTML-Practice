@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Patient Registration System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#dbeafe,#eff6ff);
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:30px auto;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.header{
+    background:#2563eb;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:20px;
+}
+
+.card h2{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+textarea{
+    resize:none;
+}
+
+.gender{
+    display:flex;
+    gap:20px;
+    margin-bottom:15px;
+}
+
+.gender input{
+    width:auto;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.services label{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.services input{
+    width:auto;
+}
+
+.schedule{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.schedule th,
+.schedule td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.schedule th{
+    background:#2563eb;
+    color:white;
+}
+
+.buttons{
+    text-align:center;
+    padding:20px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+.submit{
+    background:#16a34a;
+    color:white;
+}
+
+.reset{
+    background:#dc2626;
+    color:white;
+}
+
+.footer{
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>City Care Hospital</h1>
+<p>Patient Registration & Appointment System</p>
+</div>
+
+<form>
+
+<div class="content">
+
+<div class="card">
+<h2>Patient Information</h2>
+
+<input type="text" placeholder="Patient Full Name">
+
+<input type="number" placeholder="Age">
+
+<div class="gender">
+<label><input type="radio" name="g"> Male</label>
+<label><input type="radio" name="g"> Female</label>
+<label><input type="radio" name="g"> Other</label>
+</div>
+
+<input type="tel" placeholder="Mobile Number">
+
+<input type="email" placeholder="Email Address">
+
+<input type="date">
+
+<textarea rows="5" placeholder="Full Address"></textarea>
+
+</div>
+
+<div class="card">
+<h2>Medical Information</h2>
+
+<select>
+<option>Select Department</option>
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Orthopedics</option>
+<option>Pediatrics</option>
+<option>Dermatology</option>
+<option>ENT</option>
+</select>
+
+<select>
+<option>Select Doctor</option>
+<option>Dr. Sharma</option>
+<option>Dr. Singh</option>
+<option>Dr. Verma</option>
+<option>Dr. Khan</option>
+</select>
+
+<input type="date">
+
+<input type="time">
+
+<textarea rows="5" placeholder="Describe Symptoms"></textarea>
+
+<input type="file">
+
+</div>
+
+<div class="card">
+<h2>Required Services</h2>
+
+<div class="services">
+<label><input type="checkbox"> Blood Test</label>
+<label><input type="checkbox"> X-Ray</label>
+<label><input type="checkbox"> MRI Scan</label>
+<label><input type="checkbox"> CT Scan</label>
+<label><input type="checkbox"> ECG</label>
+<label><input type="checkbox"> Ultrasound</label>
+<label><input type="checkbox"> Eye Checkup</label>
+<label><input type="checkbox"> Dental Checkup</label>
+</div>
+
+<br>
+
+<label>Health Status</label>
+<br><br>
+
+<meter min="0" max="100" value="75"></meter>
+
+<br><br>
+
+<label>Registration Progress</label>
+<br><br>
+
+<progress value="85" max="100"></progress>
+
+</div>
+
+<div class="card">
+<h2>Doctor Availability</h2>
+
+<table class="schedule">
+<tr>
+<th>Doctor</th>
+<th>Department</th>
+<th>Time</th>
+</tr>
+
+<tr>
+<td>Dr. Sharma</td>
+<td>Cardiology</td>
+<td>10 AM - 2 PM</td>
+</tr>
+
+<tr>
+<td>Dr. Singh</td>
+<td>Neurology</td>
+<td>11 AM - 4 PM</td>
+</tr>
+
+<tr>
+<td>Dr. Verma</td>
+<td>Orthopedics</td>
+<td>9 AM - 1 PM</td>
+</tr>
+
+<tr>
+<td>Dr. Khan</td>
+<td>ENT</td>
+<td>2 PM - 6 PM</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="buttons">
+<button class="submit">Book Appointment</button>
+<button type="reset" class="reset">Clear Form</button>
+</div>
+
+</form>
+
+<div class="footer">
+© 2025 City Care Hospital
+</div>
+
+</div>
+
+</body>
+</html>

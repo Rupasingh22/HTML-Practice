@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Gym Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(10px);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff3131;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#ff3131;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:85px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:22px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#ff3131;
+    color:white;
+    cursor:pointer;
+    border-radius:50px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #ff3131;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:60px;
+}
+
+.programs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.program{
+    background:#1a1a1a;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    transition:.5s;
+    border:2px solid transparent;
+}
+
+.program:hover{
+    border-color:#ff3131;
+    transform:translateY(-15px);
+}
+
+.program h2{
+    margin-bottom:15px;
+}
+
+.program:hover h2{
+    color:#ff3131;
+}
+
+.trainers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.trainer{
+    background:#1a1a1a;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.5s;
+}
+
+.trainer:hover{
+    transform:scale(1.05);
+}
+
+.trainer img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.trainer:hover img{
+    filter:grayscale(100%);
+}
+
+.trainer-content{
+    padding:20px;
+    text-align:center;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:#1a1a1a;
+    text-align:center;
+    padding:40px;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.stat:hover{
+    background:#ff3131;
+}
+
+.stat h1{
+    font-size:50px;
+}
+
+.pricing{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.plan{
+    width:320px;
+    background:#1a1a1a;
+    padding:40px;
+    text-align:center;
+    border-radius:20px;
+    transition:.5s;
+}
+
+.plan:hover{
+    transform:scale(1.08);
+    background:#ff3131;
+}
+
+.plan h1{
+    margin:20px 0;
+    font-size:50px;
+}
+
+.plan ul{
+    list-style:none;
+}
+
+.plan ul li{
+    padding:12px;
+}
+
+.plan button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    cursor:pointer;
+}
+
+.contact{
+    background:#1a1a1a;
+    padding:40px;
+    border-radius:20px;
+}
+
+.contact form{
+    display:grid;
+    gap:20px;
+}
+
+.contact input,
+.contact textarea,
+.contact select{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+}
+
+.contact input:focus,
+.contact textarea:focus,
+.contact select:focus{
+    outline:2px solid #ff3131;
+}
+
+.contact button{
+    padding:15px;
+    border:none;
+    background:#ff3131;
+    color:white;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.contact button:hover{
+    letter-spacing:3px;
+}
+
+footer{
+    background:black;
+    text-align:center;
+    padding:30px;
+}
+
+.social a{
+    color:#ff3131;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+.social a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:50px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">FITZONE</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Programs</a>
+        <a href="#">Trainers</a>
+        <a href="#">Pricing</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>No Pain No Gain</h1>
+        <p>Transform Your Body & Mind</p>
+        <button>Join Now</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Training Programs</h2>
+
+    <div class="programs">
+
+        <div class="program">
+            <h2>Weight Training</h2>
+            <p>Build strength and muscle mass.</p>
+        </div>
+
+        <div class="program">
+            <h2>Cardio Fitness</h2>
+            <p>Improve stamina and endurance.</p>
+        </div>
+
+        <div class="program">
+            <h2>Yoga Classes</h2>
+            <p>Improve flexibility and focus.</p>
+        </div>
+
+        <div class="program">
+            <h2>Zumba Dance</h2>
+            <p>Fun and energetic workouts.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Our Trainers</h2>
+
+    <div class="trainers">
+
+        <div class="trainer">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=1000">
+            <div class="trainer-content">
+                <h3>John Carter</h3>
+                <p>Fitness Coach</p>
+            </div>
+        </div>
+
+        <div class="trainer">
+            <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=1000">
+            <div class="trainer-content">
+                <h3>Emma Watson</h3>
+                <p>Yoga Instructor</p>
+            </div>
+        </div>
+
+        <div class="trainer">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1000">
+            <div class="trainer-content">
+                <h3>David Miller</h3>
+                <p>Bodybuilding Expert</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Gym Statistics</h2>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h1>5K+</h1>
+            <p>Members</p>
+        </div>
+
+        <div class="stat">
+            <h1>25</h1>
+            <p>Trainers</p>
+        </div>
+
+        <div class="stat">
+            <h1>12</h1>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="stat">
+            <h1>98%</h1>
+            <p>Success Rate</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Membership Plans</h2>
+
+    <div class="pricing">
+
+        <div class="plan">
+            <h2>Basic</h2>
+            <h1>₹999</h1>
+            <ul>
+                <li>Gym Access</li>
+                <li>Locker Facility</li>
+                <li>Free Consultation</li>
+            </ul>
+            <button>Select</button>
+        </div>
+
+        <div class="plan">
+            <h2>Premium</h2>
+            <h1>₹1999</h1>
+            <ul>
+                <li>Personal Trainer</li>
+                <li>Diet Plan</li>
+                <li>All Classes</li>
+            </ul>
+            <button>Select</button>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Join Today</h2>
+
+    <div class="contact">
+
+        <form>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+            <input type="tel" placeholder="Phone Number">
+
+            <select>
+                <option>Select Plan</option>
+                <option>Basic</option>
+                <option>Premium</option>
+            </select>
+
+            <textarea rows="5" placeholder="Your Fitness Goal"></textarea>
+
+            <button>Register Now</button>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    <h3>FITZONE GYM</h3>
+
+    <br>
+
+    <div class="social">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Twitter</a>
+    </div>
+</footer>
+
+</body>
+</html>

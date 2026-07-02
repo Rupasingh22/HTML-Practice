@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:65%;
+    margin:20px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+fieldset{
+    margin-bottom:20px;
+    padding:20px;
+    border:2px solid #0d6efd;
+    border-radius:8px;
+}
+
+legend{
+    padding:5px 10px;
+    font-weight:bold;
+    color:#0d6efd;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.gender,
+.skills{
+    margin-top:10px;
+}
+
+.gender input,
+.skills input{
+    width:auto;
+    margin-right:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table, th, td{
+    border:1px solid #ddd;
+}
+
+th{
+    background:#0d6efd;
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    background:#0d6efd;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#084fc7;
+}
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#222;
+    color:white;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Student Registration Portal</h1>
+    <p>Academic Session 2025-2026</p>
+</header>
+
+<main class="container">
+
+<form>
+
+<fieldset>
+<legend>Personal Information</legend>
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter Full Name" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter Email" required>
+
+<label>Password</label>
+<input type="password" placeholder="Create Password" required>
+
+<label>Mobile Number</label>
+<input type="tel" placeholder="Enter Mobile Number" required>
+
+<label>Date of Birth</label>
+<input type="date" required>
+
+<label>Age</label>
+<input type="number" min="16" max="40">
+
+<label>Gender</label>
+<div class="gender">
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+</div>
+
+</fieldset>
+
+<fieldset>
+<legend>Academic Information</legend>
+
+<label>Select Course</label>
+<select required>
+<option value="">Choose Course</option>
+<option>B.Tech</option>
+<option>BCA</option>
+<option>B.Sc</option>
+<option>MCA</option>
+<option>M.Tech</option>
+</select>
+
+<label>Select Department</label>
+<input list="department">
+
+<datalist id="department">
+<option value="Computer Engineering">
+<option value="Information Technology">
+<option value="Mechanical Engineering">
+<option value="Civil Engineering">
+<option value="Electronics Engineering">
+</datalist>
+
+<label>12th Percentage</label>
+<input type="number" min="0" max="100">
+
+<label>Preferred Shift</label>
+<select>
+<option>Morning</option>
+<option>Afternoon</option>
+<option>Evening</option>
+</select>
+
+</fieldset>
+
+<fieldset>
+<legend>Skills & Interests</legend>
+
+<div class="skills">
+<input type="checkbox"> HTML
+<input type="checkbox"> CSS
+<input type="checkbox"> JavaScript
+<input type="checkbox"> React
+<input type="checkbox"> Python
+<input type="checkbox"> Java
+</div>
+
+<label>Skill Level</label>
+<meter value="7" min="0" max="10"></meter>
+
+<br><br>
+
+<label>Registration Progress</label>
+<progress value="80" max="100"></progress>
+
+</fieldset>
+
+<fieldset>
+<legend>Address Details</legend>
+
+<label>Address</label>
+<textarea rows="4"></textarea>
+
+<label>City</label>
+<input type="text">
+
+<label>State</label>
+<input type="text">
+
+<label>Pincode</label>
+<input type="number">
+
+</fieldset>
+
+<fieldset>
+<legend>Document Upload</legend>
+
+<label>Passport Size Photo</label>
+<input type="file">
+
+<label>10th Marksheet</label>
+<input type="file">
+
+<label>12th Marksheet</label>
+<input type="file">
+
+</fieldset>
+
+<fieldset>
+<legend>Fee Structure</legend>
+
+<table>
+<tr>
+<th>Course</th>
+<th>Duration</th>
+<th>Fees</th>
+</tr>
+
+<tr>
+<td>B.Tech</td>
+<td>4 Years</td>
+<td>₹80,000</td>
+</tr>
+
+<tr>
+<td>BCA</td>
+<td>3 Years</td>
+<td>₹50,000</td>
+</tr>
+
+<tr>
+<td>MCA</td>
+<td>2 Years</td>
+<td>₹70,000</td>
+</tr>
+
+</table>
+
+</fieldset>
+
+<label>
+<input type="checkbox" required>
+I agree to the Terms and Conditions
+</label>
+
+<br>
+
+<button type="submit">Register Now</button>
+<button type="reset">Reset Form</button>
+
+</form>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Student Registration Portal</p>
+</footer>
+
+</body>
+</html>

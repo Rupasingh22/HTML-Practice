@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Application Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eef2f7;
+}
+
+header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:60%;
+    margin:25px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+fieldset{
+    border:2px solid #1e3a8a;
+    border-radius:8px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+legend{
+    padding:0 10px;
+    color:#1e3a8a;
+    font-weight:bold;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.radio-group,
+.checkbox-group{
+    margin-top:10px;
+}
+
+.radio-group input,
+.checkbox-group input{
+    width:auto;
+    margin-right:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table, th, td{
+    border:1px solid #ddd;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    background:#1e3a8a;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:15px;
+    margin-right:10px;
+}
+
+button:hover{
+    background:#142b66;
+}
+
+footer{
+    text-align:center;
+    background:#111827;
+    color:white;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Job Application Portal</h1>
+    <p>Apply For Your Dream Job</p>
+</header>
+
+<div class="container">
+
+<form>
+
+<fieldset>
+<legend>Personal Details</legend>
+
+<label>Full Name</label>
+<input type="text" required>
+
+<label>Email Address</label>
+<input type="email" required>
+
+<label>Phone Number</label>
+<input type="tel" required>
+
+<label>Date of Birth</label>
+<input type="date">
+
+<label>Gender</label>
+
+<div class="radio-group">
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+</div>
+
+<label>Current Address</label>
+<textarea rows="4"></textarea>
+
+</fieldset>
+
+<fieldset>
+<legend>Job Details</legend>
+
+<label>Position Applying For</label>
+<select required>
+<option value="">Select Position</option>
+<option>Frontend Developer</option>
+<option>Backend Developer</option>
+<option>Full Stack Developer</option>
+<option>UI/UX Designer</option>
+<option>Software Tester</option>
+</select>
+
+<label>Expected Salary</label>
+<input type="number">
+
+<label>Available Joining Date</label>
+<input type="date">
+
+<label>Preferred Location</label>
+<input list="location">
+
+<datalist id="location">
+<option value="Pune">
+<option value="Mumbai">
+<option value="Delhi">
+<option value="Bangalore">
+<option value="Hyderabad">
+</datalist>
+
+</fieldset>
+
+<fieldset>
+<legend>Educational Qualification</legend>
+
+<table>
+<tr>
+<th>Qualification</th>
+<th>Institute</th>
+<th>Year</th>
+<th>Percentage/CGPA</th>
+</tr>
+
+<tr>
+<td>B.Tech</td>
+<td><input type="text"></td>
+<td><input type="number"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>12th</td>
+<td><input type="text"></td>
+<td><input type="number"></td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>10th</td>
+<td><input type="text"></td>
+<td><input type="number"></td>
+<td><input type="text"></td>
+</tr>
+
+</table>
+
+</fieldset>
+
+<fieldset>
+<legend>Skills</legend>
+
+<div class="checkbox-group">
+<input type="checkbox"> HTML
+<input type="checkbox"> CSS
+<input type="checkbox"> JavaScript
+<input type="checkbox"> React
+<input type="checkbox"> Node.js
+<input type="checkbox"> Java
+<input type="checkbox"> Python
+<input type="checkbox"> SQL
+</div>
+
+<br>
+
+<label>Skill Level</label>
+<meter min="0" max="100" value="75"></meter>
+
+</fieldset>
+
+<fieldset>
+<legend>Work Experience</legend>
+
+<label>Years of Experience</label>
+<input type="number">
+
+<label>Current Company</label>
+<input type="text">
+
+<label>Previous Projects</label>
+<textarea rows="5"></textarea>
+
+</fieldset>
+
+<fieldset>
+<legend>Upload Documents</legend>
+
+<label>Resume/CV</label>
+<input type="file">
+
+<label>Passport Size Photo</label>
+<input type="file">
+
+<label>Experience Certificate</label>
+<input type="file">
+
+</fieldset>
+
+<fieldset>
+<legend>Additional Information</legend>
+
+<label>Why Should We Hire You?</label>
+<textarea rows="5"></textarea>
+
+<label>LinkedIn Profile</label>
+<input type="url">
+
+<label>Portfolio Website</label>
+<input type="url">
+
+</fieldset>
+
+<label>
+<input type="checkbox" required>
+I certify that all information provided is true and correct.
+</label>
+
+<br>
+
+<button type="submit">Submit Application</button>
+<button type="reset">Reset Form</button>
+
+</form>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 Job Application Portal</p>
+</footer>
+
+</body>
+</html>

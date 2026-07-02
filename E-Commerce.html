@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Product Showcase</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+}
+
+header{
+    background:#111827;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#22c55e;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#22c55e;
+}
+
+.hero{
+    height:70vh;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    border-radius:30px;
+    margin-top:20px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    background:white;
+    color:black;
+}
+
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:40px;
+}
+
+.categories{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.category{
+    background:white;
+    width:220px;
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+    cursor:pointer;
+}
+
+.category:hover{
+    background:#22c55e;
+    color:white;
+    transform:translateY(-10px);
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.product{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.product:hover{
+    transform:translateY(-12px);
+}
+
+.product img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.product:hover img{
+    transform:scale(1.1);
+}
+
+.info{
+    padding:20px;
+}
+
+.price{
+    color:#16a34a;
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.rating{
+    color:orange;
+}
+
+.btns{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.btns button{
+    flex:1;
+    padding:10px;
+    border:none;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.cart{
+    background:#22c55e;
+    color:white;
+}
+
+.buy{
+    background:#111827;
+    color:white;
+}
+
+.cart:hover{
+    background:#16a34a;
+}
+
+.buy:hover{
+    background:#374151;
+}
+
+.offer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    border-radius:20px;
+    padding:60px;
+}
+
+.offer h1{
+    font-size:55px;
+    color:#22c55e;
+}
+
+.offer button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    cursor:pointer;
+    background:#22c55e;
+    color:white;
+    transition:.5s;
+}
+
+.offer button:hover{
+    transform:scale(1.1);
+}
+
+.newsletter{
+    background:white;
+    padding:50px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.newsletter input{
+    width:60%;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:30px;
+    margin-top:20px;
+}
+
+.newsletter button{
+    padding:15px 30px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    border-radius:30px;
+    margin-left:10px;
+}
+
+.newsletter button:hover{
+    background:#16a34a;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#22c55e;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ShopZone</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Categories</a>
+        <a href="#">Offers</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Biggest Sale 2025</h1>
+        <p>Up To 70% Off On Premium Products</p>
+        <button>Shop Now</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Categories</h2>
+
+    <div class="categories">
+        <div class="category">
+            <h3>Electronics</h3>
+        </div>
+
+        <div class="category">
+            <h3>Fashion</h3>
+        </div>
+
+        <div class="category">
+            <h3>Footwear</h3>
+        </div>
+
+        <div class="category">
+            <h3>Accessories</h3>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Trending Products</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000">
+            <div class="info">
+                <h3>Sports Shoes</h3>
+                <div class="price">₹2,999</div>
+                <div class="rating">★★★★★</div>
+
+                <div class="btns">
+                    <button class="cart">Add Cart</button>
+                    <button class="buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1000">
+            <div class="info">
+                <h3>Smart Phone</h3>
+                <div class="price">₹39,999</div>
+                <div class="rating">★★★★☆</div>
+
+                <div class="btns">
+                    <button class="cart">Add Cart</button>
+                    <button class="buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000">
+            <div class="info">
+                <h3>Smart Watch</h3>
+                <div class="price">₹4,999</div>
+                <div class="rating">★★★★★</div>
+
+                <div class="btns">
+                    <button class="cart">Add Cart</button>
+                    <button class="buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="offer">
+        <h1>50% OFF</h1>
+        <p>Exclusive Weekend Mega Sale</p>
+        <button>Grab Offer</button>
+    </div>
+</section>
+
+<section>
+    <div class="newsletter">
+        <h2>Subscribe Newsletter</h2>
+        <p>Get latest offers and product updates</p>
+
+        <input type="email" placeholder="Enter Email Address">
+        <button>Subscribe</button>
+    </div>
+</section>
+
+<footer>
+    <h3>ShopZone Store</h3>
+    <br>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">YouTube</a>
+</footer>
+
+</body>
+</html>

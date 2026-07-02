@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Management Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 15px rgba(0,0,0,.1);
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#0ea5e9;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#0ea5e9;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:80px;
+}
+
+.hero p{
+    font-size:22px;
+    margin:20px 0;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#0ea5e9;
+    color:white;
+    cursor:pointer;
+    border-radius:40px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+section{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+    color:#0f172a;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.service{
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.service:hover{
+    transform:translateY(-10px);
+    background:#0ea5e9;
+    color:white;
+}
+
+.service h2{
+    margin:15px 0;
+}
+
+.doctors{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.doctor{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.doctor:hover{
+    transform:scale(1.04);
+}
+
+.doctor img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.doctor-content{
+    padding:20px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.stat{
+    background:#0ea5e9;
+    color:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    transition:.5s;
+}
+
+.stat:hover{
+    transform:scale(1.05);
+}
+
+.stat h1{
+    font-size:50px;
+}
+
+.departments{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.department{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.department:hover{
+    background:#0ea5e9;
+    color:white;
+}
+
+.appointment{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.appointment form{
+    display:grid;
+    gap:20px;
+}
+
+.appointment input,
+.appointment select,
+.appointment textarea{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.appointment button{
+    padding:15px;
+    border:none;
+    background:#0ea5e9;
+    color:white;
+    cursor:pointer;
+}
+
+.appointment button:hover{
+    background:#0284c7;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#38bdf8;
+    text-decoration:none;
+    margin:0 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+
+    <div class="logo">MediCare+</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Doctors</a>
+        <a href="#">Departments</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div>
+        <h1>Your Health, Our Priority</h1>
+        <p>24×7 Advanced Healthcare & Emergency Services</p>
+        <button>Book Appointment</button>
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Hospital Services</h2>
+
+    <div class="services">
+
+        <div class="service">
+            <h2>🚑 Emergency Care</h2>
+            <p>24 Hours Emergency Support.</p>
+        </div>
+
+        <div class="service">
+            <h2>🩺 Health Checkup</h2>
+            <p>Complete Body Examination.</p>
+        </div>
+
+        <div class="service">
+            <h2>💉 Vaccination</h2>
+            <p>Safe & Certified Vaccination.</p>
+        </div>
+
+        <div class="service">
+            <h2>🏥 Surgery</h2>
+            <p>Advanced Surgical Procedures.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Specialist Doctors</h2>
+
+    <div class="doctors">
+
+        <div class="doctor">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1000">
+            <div class="doctor-content">
+                <h3>Dr. James Wilson</h3>
+                <p>Cardiologist</p>
+            </div>
+        </div>
+
+        <div class="doctor">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=1000">
+            <div class="doctor-content">
+                <h3>Dr. Sophia Miller</h3>
+                <p>Neurologist</p>
+            </div>
+        </div>
+
+        <div class="doctor">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1000">
+            <div class="doctor-content">
+                <h3>Dr. Robert Smith</h3>
+                <p>Orthopedic Surgeon</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Hospital Statistics</h2>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h1>50+</h1>
+            <p>Doctors</p>
+        </div>
+
+        <div class="stat">
+            <h1>10K+</h1>
+            <p>Patients Treated</p>
+        </div>
+
+        <div class="stat">
+            <h1>20+</h1>
+            <p>Departments</p>
+        </div>
+
+        <div class="stat">
+            <h1>15+</h1>
+            <p>Years Experience</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Departments</h2>
+
+    <div class="departments">
+
+        <div class="department">Cardiology</div>
+        <div class="department">Neurology</div>
+        <div class="department">Orthopedics</div>
+        <div class="department">Dermatology</div>
+        <div class="department">Pediatrics</div>
+        <div class="department">Radiology</div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Appointment Form</h2>
+
+    <div class="appointment">
+
+        <form>
+
+            <input type="text" placeholder="Patient Name">
+
+            <input type="email" placeholder="Email Address">
+
+            <input type="tel" placeholder="Mobile Number">
+
+            <input type="date">
+
+            <select>
+                <option>Select Department</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Orthopedics</option>
+            </select>
+
+            <textarea rows="5" placeholder="Health Problem"></textarea>
+
+            <button>Book Appointment</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>MediCare+ Hospital</h3>
+
+    <br>
+
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">YouTube</a>
+
+</footer>
+
+</body>
+</html>

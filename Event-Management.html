@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Management Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f3ff;
+}
+
+header{
+    background:#4c1d95;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:32px;
+    font-weight:bold;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#facc15;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1511578314322-379afb476865?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:80px;
+}
+
+.hero p{
+    font-size:22px;
+    margin:20px 0;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#facc15;
+    color:black;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+section{
+    padding:60px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.service{
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.service:hover{
+    background:#4c1d95;
+    color:white;
+    transform:translateY(-10px);
+}
+
+.service h2{
+    margin:15px 0;
+}
+
+.events{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.event{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.event:hover{
+    transform:scale(1.03);
+}
+
+.event img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.event-content{
+    padding:20px;
+}
+
+.event-content button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#4c1d95;
+    color:white;
+    cursor:pointer;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.08);
+}
+
+.pricing{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.plan{
+    width:320px;
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.plan:hover{
+    background:#4c1d95;
+    color:white;
+    transform:scale(1.05);
+}
+
+.plan h1{
+    margin:20px 0;
+    font-size:45px;
+}
+
+.plan ul{
+    list-style:none;
+}
+
+.plan li{
+    padding:10px;
+}
+
+.contact{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.contact form{
+    display:grid;
+    gap:20px;
+}
+
+.contact input,
+.contact select,
+.contact textarea{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.contact button{
+    padding:15px;
+    border:none;
+    background:#4c1d95;
+    color:white;
+    cursor:pointer;
+}
+
+.contact button:hover{
+    background:#2e1065;
+}
+
+footer{
+    background:#4c1d95;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#facc15;
+    text-decoration:none;
+    margin:0 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">EventPro</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Events</a>
+        <a href="#">Pricing</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Create Memorable Events</h1>
+        <p>Weddings, Corporate Events, Parties & More</p>
+        <button>Book Event</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Our Services</h2>
+
+    <div class="services">
+
+        <div class="service">
+            <h2>💍 Wedding Planning</h2>
+            <p>Complete wedding management and decoration.</p>
+        </div>
+
+        <div class="service">
+            <h2>🏢 Corporate Events</h2>
+            <p>Professional conferences and business meetings.</p>
+        </div>
+
+        <div class="service">
+            <h2>🎂 Birthday Parties</h2>
+            <p>Theme based birthday celebrations.</p>
+        </div>
+
+        <div class="service">
+            <h2>🎵 Music Shows</h2>
+            <p>Concert and entertainment event planning.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Upcoming Events</h2>
+
+    <div class="events">
+
+        <div class="event">
+            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1000">
+            <div class="event-content">
+                <h3>Luxury Wedding Expo</h3>
+                <p>Date: 15 August 2025</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+        <div class="event">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000">
+            <div class="event-content">
+                <h3>Music Festival</h3>
+                <p>Date: 25 August 2025</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+        <div class="event">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1000">
+            <div class="event-content">
+                <h3>Business Conference</h3>
+                <p>Date: 10 September 2025</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Event Gallery</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1000">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1000">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1000">
+        <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=1000">
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Packages</h2>
+
+    <div class="pricing">
+
+        <div class="plan">
+            <h2>Silver</h2>
+            <h1>₹25K</h1>
+            <ul>
+                <li>Decoration</li>
+                <li>Photography</li>
+                <li>Basic Catering</li>
+            </ul>
+        </div>
+
+        <div class="plan">
+            <h2>Gold</h2>
+            <h1>₹50K</h1>
+            <ul>
+                <li>Premium Decoration</li>
+                <li>HD Photography</li>
+                <li>Luxury Catering</li>
+            </ul>
+        </div>
+
+        <div class="plan">
+            <h2>Platinum</h2>
+            <h1>₹1L+</h1>
+            <ul>
+                <li>Complete Event Setup</li>
+                <li>Videography</li>
+                <li>VIP Management</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Book Your Event</h2>
+
+    <div class="contact">
+
+        <form>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+
+            <select>
+                <option>Select Event Type</option>
+                <option>Wedding</option>
+                <option>Corporate</option>
+                <option>Birthday</option>
+            </select>
+
+            <textarea rows="5" placeholder="Event Details"></textarea>
+
+            <button>Submit Inquiry</button>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+
+    <h3>EventPro Management</h3>
+
+    <br>
+
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">YouTube</a>
+
+</footer>
+
+</body>
+</html>

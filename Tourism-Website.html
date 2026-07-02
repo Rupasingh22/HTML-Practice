@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel & Tourism Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,.7);
+    backdrop-filter:blur(10px);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#00d4ff;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#00d4ff;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:80px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#00d4ff;
+    color:white;
+    cursor:pointer;
+    border-radius:50px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00d4ff;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:60px;
+}
+
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.card:hover{
+    transform:translateY(-15px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#00d4ff;
+    color:white;
+    cursor:pointer;
+}
+
+.card-content button:hover{
+    background:#111;
+}
+
+.packages{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.package{
+    width:320px;
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.package:hover{
+    background:#00d4ff;
+    color:white;
+    transform:scale(1.05);
+}
+
+.package h1{
+    margin:15px 0;
+}
+
+.package ul{
+    list-style:none;
+}
+
+.package ul li{
+    padding:10px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.08);
+}
+
+.booking{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.booking form{
+    display:grid;
+    gap:20px;
+}
+
+.booking input,
+.booking select,
+.booking textarea{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.booking button{
+    padding:15px;
+    border:none;
+    background:#00d4ff;
+    color:white;
+    cursor:pointer;
+}
+
+.booking button:hover{
+    letter-spacing:2px;
+    background:#111;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.social a{
+    color:#00d4ff;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+.social a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:50px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+
+    <div class="logo">TravelX</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Destinations</a>
+        <a href="#">Packages</a>
+        <a href="#">Gallery</a>
+        <a href="#">Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div>
+        <h1>Explore The World</h1>
+        <p>Your Dream Destination Awaits</p>
+        <button>Start Journey</button>
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Popular Destinations</h2>
+
+    <div class="destinations">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000">
+            <div class="card-content">
+                <h3>Maldives</h3>
+                <p>Beautiful beaches and luxury resorts.</p>
+                <button>Explore</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000">
+            <div class="card-content">
+                <h3>Dubai</h3>
+                <p>Modern city with stunning attractions.</p>
+                <button>Explore</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000">
+            <div class="card-content">
+                <h3>Paris</h3>
+                <p>Romantic city filled with culture.</p>
+                <button>Explore</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Tour Packages</h2>
+
+    <div class="packages">
+
+        <div class="package">
+            <h2>Silver Package</h2>
+            <h1>₹25,000</h1>
+            <ul>
+                <li>3 Nights Stay</li>
+                <li>Breakfast Included</li>
+                <li>City Tour</li>
+            </ul>
+        </div>
+
+        <div class="package">
+            <h2>Gold Package</h2>
+            <h1>₹50,000</h1>
+            <ul>
+                <li>5 Nights Stay</li>
+                <li>Luxury Hotel</li>
+                <li>Airport Pickup</li>
+            </ul>
+        </div>
+
+        <div class="package">
+            <h2>Platinum Package</h2>
+            <h1>₹90,000</h1>
+            <ul>
+                <li>7 Nights Stay</li>
+                <li>VIP Services</li>
+                <li>Private Guide</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Travel Gallery</h2>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1000">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000">
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Book Your Trip</h2>
+
+    <div class="booking">
+
+        <form>
+
+            <input type="text" placeholder="Full Name">
+
+            <input type="email" placeholder="Email Address">
+
+            <input type="date">
+
+            <select>
+                <option>Select Destination</option>
+                <option>Maldives</option>
+                <option>Dubai</option>
+                <option>Paris</option>
+            </select>
+
+            <textarea rows="5" placeholder="Special Requirements"></textarea>
+
+            <button>Book Now</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>TravelX Tourism</h3>
+
+    <br>
+
+    <div class="social">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">YouTube</a>
+    </div>
+
+</footer>
+
+</body>
+</html>

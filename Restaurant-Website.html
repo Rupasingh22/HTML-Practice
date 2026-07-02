@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fffaf5;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#111;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    color:#ff9800;
+    font-size:32px;
+    font-weight:bold;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#ff9800;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:80px;
+}
+
+.hero p{
+    font-size:22px;
+    margin:20px 0;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+    border-radius:30px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+section{
+    padding:60px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.food{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.food:hover{
+    transform:translateY(-10px);
+}
+
+.food img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.food:hover img{
+    transform:scale(1.1);
+}
+
+.food-content{
+    padding:20px;
+}
+
+.price{
+    color:#ff9800;
+    font-size:25px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.food button{
+    padding:10px 20px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+}
+
+.food button:hover{
+    background:black;
+}
+
+.chefs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.chef{
+    text-align:center;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.chef:hover{
+    transform:scale(1.05);
+}
+
+.chef img{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.08);
+}
+
+.booking{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.booking form{
+    display:grid;
+    gap:20px;
+}
+
+.booking input,
+.booking textarea,
+.booking select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.booking button{
+    padding:15px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+}
+
+.booking button:hover{
+    background:black;
+}
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.review{
+    background:white;
+    padding:30px;
+    border-left:5px solid #ff9800;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.review:hover{
+    transform:translateY(-10px);
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#ff9800;
+    text-decoration:none;
+    margin:0 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Food Palace</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">Chefs</a>
+        <a href="#">Gallery</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Welcome To Food Palace</h1>
+        <p>Experience Delicious Food & Luxury Dining</p>
+        <button>Book Table</button>
+    </div>
+</section>
+
+<section>
+
+    <h2 class="title">Popular Dishes</h2>
+
+    <div class="menu">
+
+        <div class="food">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000">
+            <div class="food-content">
+                <h3>Italian Pizza</h3>
+                <div class="price">₹499</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000">
+            <div class="food-content">
+                <h3>Chicken Burger</h3>
+                <div class="price">₹299</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=1000">
+            <div class="food-content">
+                <h3>Pasta Special</h3>
+                <div class="price">₹399</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Master Chefs</h2>
+
+    <div class="chefs">
+
+        <div class="chef">
+            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=1000">
+            <h3>Chef Alex</h3>
+            <p>Italian Cuisine Expert</p>
+        </div>
+
+        <div class="chef">
+            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1000">
+            <h3>Chef Emma</h3>
+            <p>Continental Specialist</p>
+        </div>
+
+        <div class="chef">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=1000">
+            <h3>Chef John</h3>
+            <p>Asian Food Expert</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Restaurant Gallery</h2>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000">
+        <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1000">
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Book A Table</h2>
+
+    <div class="booking">
+
+        <form>
+
+            <input type="text" placeholder="Full Name">
+
+            <input type="email" placeholder="Email Address">
+
+            <input type="date">
+
+            <input type="time">
+
+            <select>
+                <option>Number Of Guests</option>
+                <option>2 Guests</option>
+                <option>4 Guests</option>
+                <option>6 Guests</option>
+            </select>
+
+            <textarea rows="5" placeholder="Special Request"></textarea>
+
+            <button>Reserve Table</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Customer Reviews</h2>
+
+    <div class="testimonials">
+
+        <div class="review">
+            <h3>★★★★★</h3>
+            <p>Excellent food and amazing atmosphere.</p>
+        </div>
+
+        <div class="review">
+            <h3>★★★★★</h3>
+            <p>One of the best restaurants in the city.</p>
+        </div>
+
+        <div class="review">
+            <h3>★★★★★</h3>
+            <p>Professional staff and delicious dishes.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>Food Palace Restaurant</h3>
+
+    <br>
+
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">YouTube</a>
+
+</footer>
+
+</body>
+</html>

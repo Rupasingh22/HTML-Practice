@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Delivery Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#fff8f0;
+}
+
+header{
+    background:#ff5722;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#222;
+}
+
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1500");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#ff5722;
+    color:white;
+    cursor:pointer;
+    border-radius:30px;
+    transition:.5s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    background:white;
+    color:#ff5722;
+}
+
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.category{
+    background:white;
+    text-align:center;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+    cursor:pointer;
+}
+
+.category:hover{
+    background:#ff5722;
+    color:white;
+    transform:translateY(-10px);
+}
+
+.foods{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.food-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.food-card:hover{
+    transform:translateY(-10px);
+}
+
+.food-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.food-card:hover img{
+    transform:scale(1.1);
+}
+
+.food-content{
+    padding:20px;
+}
+
+.price{
+    color:#ff5722;
+    font-size:24px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.food-content button{
+    padding:12px 20px;
+    border:none;
+    background:#ff5722;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    transition:.4s;
+}
+
+.food-content button:hover{
+    background:#222;
+}
+
+.offer{
+    background:#ff5722;
+    color:white;
+    text-align:center;
+    padding:60px;
+    border-radius:20px;
+}
+
+.offer h1{
+    font-size:55px;
+}
+
+.offer:hover{
+    transform:scale(1.02);
+    transition:.5s;
+}
+
+.steps{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+
+.step{
+    width:280px;
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.step:hover{
+    background:#ff5722;
+    color:white;
+    transform:rotate(2deg);
+}
+
+.contact{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.contact form{
+    display:grid;
+    gap:20px;
+}
+
+.contact input,
+.contact textarea{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.contact button{
+    padding:15px;
+    border:none;
+    background:#ff5722;
+    color:white;
+    cursor:pointer;
+}
+
+.contact button:hover{
+    background:#222;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#ff5722;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">FoodieHub</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">Offers</a>
+        <a href="#">Order</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Delicious Food Delivered</h1>
+        <p>Fresh Food At Your Doorstep</p>
+        <button>Order Now</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Food Categories</h2>
+
+    <div class="categories">
+        <div class="category">🍕 Pizza</div>
+        <div class="category">🍔 Burger</div>
+        <div class="category">🍜 Noodles</div>
+        <div class="category">🍰 Desserts</div>
+        <div class="category">🥤 Drinks</div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Popular Dishes</h2>
+
+    <div class="foods">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000">
+            <div class="food-content">
+                <h3>Cheese Pizza</h3>
+                <div class="price">₹299</div>
+                <button>Add To Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000">
+            <div class="food-content">
+                <h3>Chicken Burger</h3>
+                <div class="price">₹199</div>
+                <button>Add To Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=1000">
+            <div class="food-content">
+                <h3>Hakka Noodles</h3>
+                <div class="price">₹249</div>
+                <button>Add To Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="offer">
+        <h1>40% OFF</h1>
+        <p>On Your First Order</p>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">How It Works</h2>
+
+    <div class="steps">
+        <div class="step">
+            <h3>Choose Food</h3>
+            <p>Select your favorite dishes.</p>
+        </div>
+
+        <div class="step">
+            <h3>Place Order</h3>
+            <p>Confirm your order online.</p>
+        </div>
+
+        <div class="step">
+            <h3>Fast Delivery</h3>
+            <p>Get food delivered quickly.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Contact Us</h2>
+
+    <div class="contact">
+        <form>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button>Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>FoodieHub</h3>
+    <br>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">YouTube</a>
+</footer>
+
+</body>
+</html>

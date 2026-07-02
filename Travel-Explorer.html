@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Explorer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8fafc;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:.4s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+.hero{
+    height:100vh;
+    background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1500") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    background:rgba(0,0,0,.5);
+    padding:40px;
+    border-radius:20px;
+    color:white;
+    animation:fade 2s ease;
+}
+
+.hero-content h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.hero-content button{
+    padding:15px 35px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+    border-radius:30px;
+    transition:.5s;
+}
+
+.hero-content button:hover{
+    transform:scale(1.1);
+    background:#0284c7;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+section{
+    padding:100px 8%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:40px;
+}
+
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.place{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.place:hover{
+    transform:translateY(-15px);
+}
+
+.place img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.place:hover img{
+    transform:scale(1.1);
+}
+
+.place-content{
+    padding:20px;
+}
+
+.place-content h3{
+    margin-bottom:10px;
+}
+
+.place-content button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#0ea5e9;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    transition:.4s;
+}
+
+.place-content button:hover{
+    letter-spacing:2px;
+    background:#0369a1;
+}
+
+.stats{
+    background:#0f172a;
+    color:white;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.stat-box{
+    padding:30px;
+    transition:.4s;
+}
+
+.stat-box:hover{
+    transform:scale(1.1);
+}
+
+.stat-box h1{
+    font-size:50px;
+    color:#38bdf8;
+}
+
+.packages{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.package{
+    width:320px;
+    background:white;
+    border-radius:20px;
+    text-align:center;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.5s;
+}
+
+.package:hover{
+    background:#0ea5e9;
+    color:white;
+    transform:scale(1.08);
+}
+
+.package h2{
+    margin-bottom:15px;
+}
+
+.package h1{
+    margin:20px 0;
+}
+
+.package ul{
+    list-style:none;
+}
+
+.package ul li{
+    padding:10px;
+}
+
+.package button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.booking{
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.booking form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.booking input,
+.booking select,
+.booking textarea{
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.booking textarea{
+    grid-column:span 2;
+}
+
+.booking button{
+    grid-column:span 2;
+    padding:15px;
+    border:none;
+    background:#0ea5e9;
+    color:white;
+    cursor:pointer;
+    border-radius:8px;
+    transition:.4s;
+}
+
+.booking button:hover{
+    background:#0284c7;
+}
+
+footer{
+    background:#020617;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer a{
+    color:#38bdf8;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">TRAVEL-RR</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Booking</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Explore The World</h1>
+        <p>Your Dream Vacation Starts Here</p>
+        <button>Book Now</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="heading">Popular Destinations</h2>
+
+    <div class="destinations">
+
+        <div class="place">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1000">
+            <div class="place-content">
+                <h3>Paris</h3>
+                <p>Experience the city of love and stunning architecture.</p>
+                <button>Explore</button>
+            </div>
+        </div>
+
+        <div class="place">
+            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1000">
+            <div class="place-content">
+                <h3>Tokyo</h3>
+                <p>Discover technology, culture and modern lifestyle.</p>
+                <button>Explore</button>
+            </div>
+        </div>
+
+        <div class="place">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000">
+            <div class="place-content">
+                <h3>Dubai</h3>
+                <p>Luxury travel experience with desert adventures.</p>
+                <button>Explore</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h1>150+</h1>
+        <p>Destinations</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>50K+</h1>
+        <p>Happy Travelers</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>500+</h1>
+        <p>Tour Guides</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>24/7</h1>
+        <p>Support</p>
+    </div>
+
+</section>
+
+<section>
+    <h2 class="heading">Tour Packages</h2>
+
+    <div class="packages">
+
+        <div class="package">
+            <h2>Basic</h2>
+            <h1>₹19,999</h1>
+            <ul>
+                <li>3 Days Stay</li>
+                <li>Breakfast Included</li>
+                <li>City Tour</li>
+            </ul>
+            <button>Select</button>
+        </div>
+
+        <div class="package">
+            <h2>Premium</h2>
+            <h1>₹49,999</h1>
+            <ul>
+                <li>7 Days Stay</li>
+                <li>All Meals</li>
+                <li>Private Guide</li>
+            </ul>
+            <button>Select</button>
+        </div>
+
+        <div class="package">
+            <h2>Luxury</h2>
+            <h1>₹99,999</h1>
+            <ul>
+                <li>15 Days Stay</li>
+                <li>5 Star Hotel</li>
+                <li>VIP Experience</li>
+            </ul>
+            <button>Select</button>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="heading">Book Your Trip</h2>
+
+    <div class="booking">
+
+        <form>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email">
+
+            <input type="tel" placeholder="Phone Number">
+            <select>
+                <option>Select Destination</option>
+                <option>Paris</option>
+                <option>Tokyo</option>
+                <option>Dubai</option>
+            </select>
+
+            <input type="date">
+            <input type="number" placeholder="Number of Travelers">
+
+            <textarea rows="5" placeholder="Special Requirements"></textarea>
+
+            <button>Submit Booking</button>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    <h3>Travel-R</h3>
+    <br>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">YouTube</a>
+    <a href="#">Twitter</a>
+</footer>
+
+</body>
+</html>
